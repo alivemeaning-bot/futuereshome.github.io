@@ -1,49 +1,150 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>futuere的小站</title>
-    <meta http-equiv="refresh" content="0;url=withMei.html">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/tsukuyomiUI/Style.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+        /* 左边三分之一竖向导航 */
+        .vertical-nav {
+            width: 33.333%;
+            min-width: 200px;
+            max-width: 300px;
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        .vertical-nav .nav-link {
+            border-radius: 0;
+            border: none;
+            padding: 12px 24px;
+            color: #495057;
+            transition: all 0.2s;
+        }
+        .vertical-nav .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .vertical-nav .nav-link:hover:not(.active) {
+            background-color: #e9ecef;
+        }
+        /* 右边三分之二卡片区域 */
+        .content-area {
+            width: 66.667%;
+            overflow-y: auto;
+            padding: 24px;
+        }
+        .text-left {
+            text-align: left;
+        }
+        .spacer-10 {
+            width: 10px;
+        }
+        .card-block {
+            display: block;
+        }
+        /* 移动端适配：变为上下布局 */
+        @media (max-width: 767.98px) {
+            .app-container {
+                flex-direction: column;
+            }
+            .vertical-nav {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+                padding: 10px 0;
+            }
+            .vertical-nav .nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0 10px;
+            }
+            .vertical-nav .nav-link {
+                white-space: nowrap;
+                padding: 8px 16px;
+            }
+            .content-area {
+                width: 100%;
+                flex: 1;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <div class="container-fluid bg-primary text-white py-2 mb-4">
-        <h2 style="text-align: left;">futuere的小站</h2>
-        <p>欢迎来到我的主页</p>
-    </div>
-    <!-- 这里是导航栏-->
-    <ul id="mainNav" class="nav nav-tabs justify-content-center">
-        <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#" onclick="showHidePage('home')">首页</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#" onclick="showHidePage('gaming')">趣味与游戏</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#" onclick="showHidePage('study')">图标库和小功能练习</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" aria-disabled="true" onclick="showHidePage('blog')">个人博客</a>
-        </li>
-    </ul>
-    <div class="container text-center mt-5">
+    <div class="app-container">
+        <!-- 左边竖向导航 (三分之一宽度) -->
+        <div class="vertical-nav">
+            <div class="px-3 mb-4">
+                <h4 class="fw-bold">futuere的小站</h4>
+                <p class="text-muted small">欢迎来到我的主页</p>
+            </div>
+            <ul id="mainNav" class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#" onclick="showHidePage('home')">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showHidePage('gaming')">趣味与游戏</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showHidePage('study')">图标库和小功能练习</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showHidePage('blog')">个人博客</a>
+                </li>
+            </ul>
+        </div>
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card" id="gaming" style="display: block;">
-                    <img src="./image/OIP-C.jpg" class="card-img-top" alt="...">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">注册难点！</h5>
-                        <div class="d-flex gaps-3 justify-content-center">
-                            <span class="badge rounded-pill text-bg-info">趣味与游戏</span>
-                            <div style="width: 10px;"> </div>
-                            <span class="badge rounded-pill text-bg-secondary">2026/5/17</span>
+        <!-- 右边卡片内容区 (三分之二宽度) -->
+        <div class="content-area">
+            <div class="container-fluid p-0" id="contentContainer">
+                <div class="row g-4" id="gaming">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-block shadow-sm">
+                            <img src="./image/OIP-C.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">注册难点！</h5>
+                                <div class="d-flex gap-3 justify-content-center">
+                                    <span class="badge rounded-pill text-bg-info">趣味与游戏</span>
+                                    <div class="spacer-10"> </div>
+                                    <span class="badge rounded-pill text-bg-secondary">2026/5/17</span>
+                                </div>
+                                <p class="card-text">请您进入并尝试注册一个账号吧！</p>
+                                <button type="button" class="btn btn-primary openModalBtn">点击注册</button>
+                            </div>
                         </div>
-                        <p class="card-text">请您进入并尝试注册一个账号吧！</p>
-                        <button type="button" class="btn btn-primary" id="openModalBtn">点击注册</button>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card card-block shadow-sm">
+                            <img src="./image/OIP-C.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">月读UI</h5>
+                                <div class="d-flex gap-3 justify-content-center">
+                                    <span class="badge rounded-pill text-bg-info">图标库</span>
+                                    <div class="spacer-10"> </div>
+                                    <span class="badge rounded-pill text-bg-secondary">2026/7/4</span>
+                                </div>
+                                <p class="card-text">欢迎进入阅读UI，这是一个可以让您快速构建属于自己的电子情书的ui库！并且我们在此为您提供了模板工具供您使用！</p>
+                                <button type="button" class="btn btn-primary">点击跳转</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -93,8 +194,10 @@
     <script src="js/navShowHide.js"></script>
     <script>
         const modal = new bootstrap.Modal(document.getElementById('examGame1'));
-        document.getElementById('openModalBtn').addEventListener('click', function () {
-            modal.show();
+        document.querySelectorAll('.openModalBtn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                modal.show();
+            });
         });
 
         let phoner = document.getElementById("phoner");
@@ -115,12 +218,12 @@
             let p = document.getElementById("pwd").value.trim();
             let err = false;
 
-            if (g.includes("男") || g.includes("女")) {
-                document.getElementById("genderTip").textContent = "该性别已被占用";
+            if (g !== "男" && g !== "女") {
+                document.getElementById("genderTip").textContent = "请输入正确的性别（男/女）";
                 err = true;
             }
-            if (p !== "密码" && p !== "合法的密码") {
-                document.getElementById("pwdTip").textContent = "请输入合法的密码";
+            if (p.length < 6) {
+                document.getElementById("pwdTip").textContent = "请输入合法的密码（至少6位）";
                 err = true;
             }
 
