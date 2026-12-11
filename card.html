@@ -22,10 +22,11 @@
         /* 宽度先算死：8 列 + 列间 + 左右余白。高度只增不减，所以不会溢出。
            正文各列顶端对齐；署名（wazz）与日期底部对齐，落在卡片下沿。 */
         .card {
-            width: 495px;
+            /* zoom 只缩绘制、不缩布局；各列 width/flex-basis 已按同一比例在媒体查询里缩小。 */
+            width: max-content;
             min-height: 600px;
             padding: 56px 40px 48px 40px;
-            box-sizing: border-box;
+            box-sizing: content-box;
 
             display: flex;
             flex-direction: row-reverse;   /* 右から左へ */
@@ -35,6 +36,59 @@
             color: #ffffff;
         }
         .card > p { margin: 0; }
+        /* mobile-fit
+   手机端：卡片固定 495px 由 transform 缩放会留下空白占位，
+   改用 width + zoom：zoom 只缩放绘制、不改布局，所以每列 width/flex-basis
+   也要按同一比例缩小（!important 覆盖行内样式），否则 flex 仍按设计宽排布，
+   右侧内容会被挤出卡片。宽度写死为「视口 - 两侧余白」。 */
+        @media (max-width: 540px) {
+            .card {
+                width: 476px;
+                zoom: 0.9333;
+            }
+        }
+        @media (max-width: 480px) {
+            .card {
+                width: 428px;
+                zoom: 0.8364;
+            }
+        }
+        @media (max-width: 430px) {
+            .card {
+                width: 386px;
+                zoom: 0.7515;
+            }
+        }
+        @media (max-width: 400px) {
+            .card {
+                width: 361px;
+                zoom: 0.7010;
+            }
+        }
+        @media (max-width: 380px) {
+            .card {
+                width: 344px;
+                zoom: 0.6667;
+            }
+        }
+        @media (max-width: 360px) {
+            .card {
+                width: 328px;
+                zoom: 0.6343;
+            }
+        }
+        @media (max-width: 340px) {
+            .card {
+                width: 310px;
+                zoom: 0.5980;
+            }
+        }
+        @media (max-width: 320px) {
+            .card {
+                width: 293px;
+                zoom: 0.5636;
+            }
+        }
     </style>
 </head>
 <body>
