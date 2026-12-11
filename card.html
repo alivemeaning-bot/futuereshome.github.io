@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>誕生日カード</title>
+    <link rel="stylesheet" href="css/tsukuyomiUI/Style.css" />
+    <style>
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 15% 10%, #3b2530 0%, transparent 55%),
+                radial-gradient(circle at 85% 90%, #2a1c24 0%, transparent 50%),
+                #171114;
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+        }
+
+        /* 宽度先算死：8 列 + 列间 + 左右余白。高度只增不减，所以不会溢出。
+           正文各列顶端对齐；署名（wazz）与日期底部对齐，落在卡片下沿。 */
+        .card {
+            width: 495px;
+            min-height: 600px;
+            padding: 56px 40px 48px 40px;
+            box-sizing: border-box;
+
+            display: flex;
+            flex-direction: row-reverse;   /* 右から左へ */
+            justify-content: flex-start;
+            align-items: flex-start;       /* 默认顶对齐，个别列用 align-self 覆盖 */
+            column-gap: 12px;
+            color: #ffffff;
+        }
+        .card > p { margin: 0; }
+    </style>
+</head>
+<body>
+
+    <article class="card bg-skr" style="border-radius: 8px;">
+
+<p style="font-size:20px;line-height:2.4;writing-mode:vertical-rl;text-orientation:upright;width:48px;flex:0 0 48px;margin:0;align-self:flex-start;letter-spacing:3px;white-space:nowrap;">凛へ</p>
+<p style="font-size:15px;line-height:1.9;writing-mode:vertical-rl;text-orientation:upright;width:28px;flex:0 0 28px;margin:0;align-self:flex-start;letter-spacing:2px;white-space:nowrap;">冬の空は、澄んでるね</p>
+<p style="font-size:15px;line-height:1.9;writing-mode:vertical-rl;text-orientation:upright;width:28px;flex:0 0 28px;margin:0;align-self:flex-start;letter-spacing:1px;white-space:nowrap;">新しい年も、すぐそこ</p>
+<p style="font-size:15px;line-height:1.9;writing-mode:vertical-rl;text-orientation:upright;width:28px;flex:0 0 28px;margin:0;align-self:flex-start;letter-spacing:1px;white-space:nowrap;">あたたかい誕生日を</p>
+<p style="font-size:15px;line-height:1.9;writing-mode:vertical-rl;text-orientation:upright;width:28px;flex:0 0 28px;margin:0;align-self:flex-start;letter-spacing:1px;white-space:nowrap;">元気で、穏やかな一年を</p>
+<p style="font-size:15px;line-height:1.9;writing-mode:vertical-rl;text-orientation:upright;width:28px;flex:0 0 28px;margin:0;align-self:flex-start;letter-spacing:1px;white-space:nowrap;">ケーキは、ちゃんと食べてね</p>
+<p style="font-size:18px;line-height:1.9;writing-mode:vertical-rl;text-orientation:upright;width:34px;flex:0 0 34px;margin:0;align-self:flex-start;letter-spacing:1px;white-space:nowrap;">誕生日、おめでとう！</p>
+<p style="font-size:15px;line-height:1.9;writing-mode:vertical-rl;text-orientation:upright;width:28px;flex:0 0 28px;margin:0;align-self:flex-start;letter-spacing:1px;white-space:nowrap;">十二分に、いい一年を</p>
+<p style="font-size:15px;line-height:2.2;writing-mode:vertical-rl;text-orientation:upright;width:33px;flex:0 0 33px;margin:0;align-self:flex-end;letter-spacing:2px;white-space:nowrap;">wazz</p>
+<p style="font-size:12px;line-height:2.0;writing-mode:vertical-rl;text-orientation:upright;width:24px;flex:0 0 24px;margin:0;align-self:flex-end;letter-spacing:1px;white-space:nowrap;">二〇二六年十二月十二日</p>
+
+    </article>
+
+</body>
+</html>
